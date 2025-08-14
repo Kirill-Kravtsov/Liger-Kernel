@@ -10,11 +10,15 @@ from liger_kernel.transformers.fused_linear_cross_entropy import LigerFusedLinea
 from liger_kernel.transformers.fused_linear_jsd import LigerFusedLinearJSD  # noqa: F401
 from liger_kernel.transformers.geglu import LigerGEGLUMLP  # noqa: F401
 from liger_kernel.transformers.jsd import LigerJSD  # noqa: F401
+from liger_kernel.transformers.kl_div import LigerKLDIVLoss  # noqa: F401
 from liger_kernel.transformers.layer_norm import LigerLayerNorm  # noqa: F401
 from liger_kernel.transformers.llama4_rope import liger_llama4_text_rotary_pos_emb  # noqa: F401
 from liger_kernel.transformers.llama4_rope import liger_llama4_vision_rotary_pos_emb  # noqa: F401
+from liger_kernel.transformers.multi_token_attention import LigerMultiTokenAttention  # noqa: F401
 from liger_kernel.transformers.rms_norm import LigerRMSNorm  # noqa: F401
 from liger_kernel.transformers.rope import liger_rotary_pos_emb  # noqa: F401
+from liger_kernel.transformers.softmax import LigerSoftmax  # noqa: F401
+from liger_kernel.transformers.sparsemax import LigerSparsemax  # noqa: F401
 from liger_kernel.transformers.swiglu import LigerBlockSparseTop2MLP  # noqa: F401
 from liger_kernel.transformers.swiglu import LigerPhi3SwiGLUMLP  # noqa: F401
 from liger_kernel.transformers.swiglu import LigerQwen3MoeSwiGLUMLP  # noqa: F401
@@ -117,52 +121,23 @@ def __getattr__(name: str):
 # Shared symbols in all environments
 __all__ = [
     "is_transformers_available",
-    "LigerCrossEntropyLoss",
-    "LigerDyT",
     "LigerFusedLinearCrossEntropyLoss",
     "LigerFusedLinearJSD",
     "LigerGEGLUMLP",
     "LigerJSD",
+    "LigerKLDIVLoss",
     "LigerLayerNorm",
     "LigerFusedAddRMSNorm",
+    "LigerMultiTokenAttention",
     "LigerRMSNorm",
     "liger_rotary_pos_emb",
     "liger_llama4_text_rotary_pos_emb",
     "liger_llama4_vision_rotary_pos_emb",
+    "LigerSoftmax",
+    "LigerSparsemax",
     "LigerBlockSparseTop2MLP",
     "LigerPhi3SwiGLUMLP",
     "LigerQwen3MoeSwiGLUMLP",
     "LigerSwiGLUMLP",
     "LigerTVDLoss",
 ]
-
-# Add transformer-dependent symbols only if available
-if _TRANSFORMERS_AVAILABLE:
-    __all__.extend(
-        [
-            "AutoLigerKernelForCausalLM",
-            "_apply_liger_kernel",
-            "_apply_liger_kernel_to_instance",
-            "apply_liger_kernel_to_gemma",
-            "apply_liger_kernel_to_gemma2",
-            "apply_liger_kernel_to_gemma3",
-            "apply_liger_kernel_to_gemma3_text",
-            "apply_liger_kernel_to_glm4",
-            "apply_liger_kernel_to_granite",
-            "apply_liger_kernel_to_llama",
-            "apply_liger_kernel_to_llava",
-            "apply_liger_kernel_to_llama4",
-            "apply_liger_kernel_to_mistral",
-            "apply_liger_kernel_to_mixtral",
-            "apply_liger_kernel_to_mllama",
-            "apply_liger_kernel_to_olmo2",
-            "apply_liger_kernel_to_paligemma",
-            "apply_liger_kernel_to_phi3",
-            "apply_liger_kernel_to_qwen2",
-            "apply_liger_kernel_to_qwen2_5_vl",
-            "apply_liger_kernel_to_qwen2_vl",
-            "apply_liger_kernel_to_qwen3",
-            "apply_liger_kernel_to_qwen3_moe",
-            "apply_liger_kernel_to_smollm3",
-        ]
-    )
